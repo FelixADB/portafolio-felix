@@ -1,18 +1,27 @@
+import { MotionConfig } from "motion/react";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Footer from "./components/Footer";
+import { secciones } from "./data";
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-
-import Home from './pages/Home'
-import NotFound from './pages/NotFound'
-
-function App() {
+export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
-  )
+    <MotionConfig reducedMotion="user">
+      <div className="fondo-glow" aria-hidden="true" />
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-azul-prof focus:px-4 focus:py-2">
+        Saltar al contenido
+      </a>
+      <Header />
+      <main id="contenido">
+        <Hero />
+        {/* Marcadores: se reemplazan sección por sección */}
+        {secciones.slice(1).map((s) => (
+          <section key={s.id} id={s.id} className="grid min-h-[50vh] place-items-center font-mono text-sm text-suave">
+            [ {s.label}: en construcción ]
+          </section>
+        ))}
+      </main>
+      <Footer />
+    </MotionConfig>
+  );
 }
-
-export default App
