@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { House, User, Briefcase, FolderOpen, CodeXml, GraduationCap, Mail, Download, Menu, X } from "lucide-react";
+import { CodeXml, Download, Menu, X } from "lucide-react";
 import { perfil, secciones } from "../data";
 import { useSeccionActiva } from "../hooks";
 
-const iconos = { inicio: House, "sobre-mi": User, experiencia: Briefcase, proyectos: FolderOpen, tecnologias: CodeXml, formacion: GraduationCap, contacto: Mail };
 const ids = secciones.map((s) => s.id);
 
 export default function Header() {
@@ -25,7 +24,6 @@ export default function Header() {
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex gap-1">
             {secciones.map(({ id, label }) => {
-              const Icono = iconos[id];
               return (
                 <li key={id}>
                   <a
@@ -33,7 +31,7 @@ export default function Header() {
                     aria-current={activa === id ? "page" : undefined}
                     className={`relative flex items-center gap-2 px-3 py-2 text-sm transition-colors ${activa === id ? "text-azul" : "text-suave hover:text-texto"}`}
                   >
-                    <Icono size={16} aria-hidden="true" /> {label}
+                    {label}
                     {activa === id && (
                       <motion.span layoutId="indicador" className="absolute inset-x-2 -bottom-1 h-0.5 rounded bg-azul shadow-[0_0_10px_var(--color-azul)]" />
                     )}
@@ -72,11 +70,10 @@ export default function Header() {
           >
             <ul>
               {secciones.map(({ id, label }) => {
-                const Icono = iconos[id];
                 return (
                   <li key={id}>
                     <a href={`#${id}`} onClick={() => setAbierto(false)} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 ${activa === id ? "text-azul" : "text-suave"}`}>
-                      <Icono size={18} aria-hidden="true" /> {label}
+                      {label}
                     </a>
                   </li>
                 );
