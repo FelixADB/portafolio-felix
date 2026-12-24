@@ -6,7 +6,7 @@ export function Reveal({ children, className = "", retraso = 0 }) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.6, ease: "easeOut", delay: retraso }}
       className={className}
     >
@@ -15,11 +15,11 @@ export function Reveal({ children, className = "", retraso = 0 }) {
   );
 }
 
-// Etiqueta "SECCIÓN 0X · NOMBRE" de cada sección
+// Etiqueta de cada sección
 export function EtiquetaSeccion({ nombre }) {
   return (
-    <span className="etiqueta font-mono text-xs uppercase tracking-widest">
-      <b className="font-medium">{nombre}</b>
+    <span className="etiqueta font-mono uppercase tracking-widest">
+      <b className="font-medium text-texto">{nombre}</b>
     </span>
   );
 }

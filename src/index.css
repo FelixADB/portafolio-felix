@@ -2,63 +2,140 @@
 
 @theme {
   --color-fondo: #040a16;
+  --color-fondo-elevado: rgba(7, 12, 24, 0.86);
   --color-texto: #eaf1fb;
   --color-suave: #b6c8e0;
   --color-azul: #258bfa;
   --color-azul-prof: #1262c4;
+  --color-azul-medio: #1a74dc;
   --color-borde: rgba(37, 139, 250, 0.3);
+  --color-borde-sec: rgba(182, 200, 224, 0.4);
   --font-sans: "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --shadow-indicador: 0 0 10px rgba(37, 139, 250, 0.85);
+  --shadow-glow-sm: 0 0 18px rgba(37, 139, 250, 0.35);
+  --shadow-glow-md: 0 0 30px rgba(37, 139, 250, 0.35);
+  --shadow-glow-lg: 0 0 56px rgba(37, 139, 250, 0.32);
+  --shadow-glow-btn: 0 0 24px rgba(37, 139, 250, 0.45);
+  --shadow-glow-btn-hover: 0 0 34px rgba(37, 139, 250, 0.65);
+  --shadow-vidrio: 0 0 30px rgba(37, 139, 250, 0.12), inset 0 0 22px rgba(37, 139, 250, 0.05);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/*
+ * Escala tipográfica de referencia para todas las secciones:
+ * - Título de sección:           text-4xl sm:text-5xl
+ * - Subtítulo o encabezado:      text-xl sm:text-2xl
+ * - Texto descriptivo:           text-sm sm:text-base
+ * - Texto complementario/meta:   text-xs sm:text-sm
+ */
 
-body {
-  background: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 3px;
+  }
 }
 
-:where(a, button):focus-visible { outline: 2px solid var(--color-azul); outline-offset: 3px; }
+@layer components {
+  /* Fondo: resplandores azules y cuadrícula de puntos */
+  .fondo-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 38rem at 88% 8%, rgba(37, 139, 250, 0.24), transparent 62%),
+      radial-gradient(44rem 30rem at 0% 100%, rgba(18, 98, 196, 0.28), transparent 62%),
+      radial-gradient(rgba(37, 139, 250, 0.16) 1px, transparent 1px) 0 0 / 24px 24px;
+  }
 
-/* Fondo: resplandores azules y cuadricula de puntos */
-.fondo-glow {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60rem 38rem at 88% 8%, rgba(37, 139, 250, 0.24), transparent 62%),
-    radial-gradient(44rem 30rem at 0% 100%, rgba(18, 98, 196, 0.28), transparent 62%),
-    radial-gradient(rgba(37, 139, 250, 0.16) 1px, transparent 1px) 0 0 / 24px 24px;
-}
+  /* Tarjeta de vidrio con borde luminoso (superficies estáticas) */
+  .vidrio {
+    background: linear-gradient(145deg, rgba(37, 139, 250, 0.12), rgba(7, 12, 24, 0.68));
+    border: 1px solid var(--color-borde);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-vidrio);
+    border-radius: 1.25rem;
+  }
 
-/* Tarjeta de vidrio con borde luminoso */
-.vidrio {
-  background: linear-gradient(145deg, rgba(37, 139, 250, 0.12), rgba(7, 12, 24, 0.65));
-  border: 1px solid var(--color-borde);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 30px rgba(37, 139, 250, 0.12), inset 0 0 22px rgba(37, 139, 250, 0.05);
-  border-radius: 1.25rem;
-}
+  /* Variante ligera sin backdrop-filter para elementos animados o botones pequeños */
+  .vidrio-ligero {
+    background: linear-gradient(145deg, rgba(20, 46, 86, 0.92), var(--color-fondo-elevado));
+    border: 1px solid var(--color-borde);
+    box-shadow: var(--shadow-vidrio);
+    border-radius: 1rem;
+  }
 
-.etiqueta {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  border: 1px solid var(--color-borde); border-radius: 9999px;
-  padding: 0.4rem 1rem; font-size: 0.85rem; background: rgba(37, 139, 250, 0.08);
-}
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-borde);
+    border-radius: 9999px;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.75rem;
+    background: rgba(37, 139, 250, 0.08);
+  }
 
-.btn {
-  display: inline-flex; align-items: center; gap: 0.6rem; border-radius: 9999px;
-  padding: 0.8rem 1.5rem; font-weight: 600; font-size: 0.95rem;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+
+  /* Fondo azul profundo a medio: texto blanco con contraste AA */
+  .btn-primario {
+    background: linear-gradient(135deg, var(--color-azul-prof), var(--color-azul-medio));
+    color: #fff;
+    box-shadow: var(--shadow-glow-btn);
+  }
+
+  .btn-primario:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-btn-hover);
+  }
+
+  .btn-sec {
+    border: 1px solid var(--color-borde-sec);
+    color: var(--color-texto);
+  }
+
+  .btn-sec:hover {
+    border-color: var(--color-azul);
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+
+    .btn:hover {
+      transform: none;
+    }
+  }
 }
-/* Fondo azul profundo a medio: texto blanco con contraste AA */
-.btn-primario {
-  background: linear-gradient(135deg, #1262c4, #1a74dc); color: #fff;
-  box-shadow: 0 0 24px rgba(37, 139, 250, 0.45);
-}
-.btn-primario:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(37, 139, 250, 0.65); }
-.btn-sec { border: 1px solid rgba(182, 200, 224, 0.4); color: var(--color-texto); }
-.btn-sec:hover { border-color: var(--color-azul); box-shadow: 0 0 18px rgba(37, 139, 250, 0.3); }
-@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
