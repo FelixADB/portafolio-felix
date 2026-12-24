@@ -62,7 +62,7 @@ function MarcoFoto({ stats }) {
     "-left-2 bottom-5 sm:-left-10",
   ];
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-md">
+    <div className="relative mx-auto aspect-[4/5] w-full max-w-sm">
       <div className="absolute -inset-6 rounded-[2rem] bg-azul/20 blur-3xl" aria-hidden="true" />
       <div className="vidrio relative h-full overflow-hidden !rounded-[2rem] shadow-[0_0_60px_rgba(37,139,250,.35)]">
         {perfil.foto ? (
@@ -152,11 +152,11 @@ export default function Hero() {
     <section id="inicio" className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-14 px-6 pb-24 pt-32 lg:grid-cols-[1.1fr_.9fr]">
       <motion.div initial="oculto" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.12 } } }}>
         <Item>
-          <p className="mb-3 text-lg font-medium tracking-wide text-suave sm:text-xl">
+          <p className="mb-2 text-base font-medium tracking-wide text-suave sm:text-lg">
             ¡Hola! Soy
           </p>
 
-          <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl">
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
             {perfil.nombre.split(" ").map((nombre) => (
               <span
                 key={nombre}
@@ -168,15 +168,15 @@ export default function Hero() {
           </h1>
         </Item>
         <Item>
-          <p className="mt-5 text-3xl font-medium leading-tight sm:text-5xl">
+          <p className="mt-4 text-2xl font-medium leading-tight sm:text-4xl">
             {perfil.fraseInicio} <TextoRotativo />
           </p>
         </Item>
         <Item>
-          <p className="mt-6 max-w-xl text-lg text-suave">{perfil.descripcion}</p>
+          <p className="mt-4 max-w-xl text-base text-suave">{perfil.descripcion}</p>
         </Item>
         <Item>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a href="#contacto" className="btn btn-primario">
               <Mail size={18} aria-hidden="true" />
               Contactarme
