@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
+import SobreMi from "./components/SobreMi";
 import { secciones } from "./data";
 
 export default function App() {
@@ -14,8 +15,9 @@ export default function App() {
       <Header />
       <main id="contenido">
         <Hero />
+        <SobreMi />
         {/* Marcadores: se reemplazan sección por sección */}
-        {secciones.slice(1).map((s) => (
+        {secciones.slice(2).map((s) => (
           <section key={s.id} id={s.id} className="grid min-h-[50vh] place-items-center font-mono text-sm text-suave">
             [ {s.label}: en construcción ]
           </section>
