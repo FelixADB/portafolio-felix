@@ -3,6 +3,10 @@ import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
 import SobreMi from "./components/sections/SobreMi";
+import Experiencia from "./components/sections/Experiencia";
+import Proyectos from "./components/sections/Proyectos";
+import Tecnologias from "./components/sections/Tecnologias";
+
 import { secciones } from "./data";
 
 export default function App() {
@@ -19,8 +23,11 @@ export default function App() {
       <main id="contenido">
         <Hero />
         <SobreMi />
+        <Experiencia />
+        <Proyectos />
+        <Tecnologias />
         {/* Marcadores: se reemplazan sección por sección */}
-        {secciones.slice(2).map((s) => (
+        {secciones.slice(5).map((s) => (
           <section
             key={s.id}
             id={s.id}

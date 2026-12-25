@@ -17,17 +17,21 @@ npm run preview # previsualiza dist/
 public/
 ├── favicon.svg
 ├── foto-felix2.webp       # retrato optimizado (768×1024)
+├── img/esin/              # capturas WebP de ESIN GROUP
 └── CV_Felix_Diaz.pdf      # pendiente de agregar para habilitar la descarga
 src/
 ├── App.jsx
-├── data.js                # perfil, redes sociales, secciones y datos de Sobre mí
 ├── hooks.js               # useSeccionActiva
 ├── index.css              # tokens @theme, @layer base y @layer components
 ├── main.jsx
+├── data/
+│   ├── index.js           # perfil, redes sociales, secciones y datos de Sobre mí
+│   └── esin.js            # datos de ESIN GROUP (Experiencia / Proyectos)
 └── components/
     ├── layout/            # Header, Footer
-    ├── sections/          # Hero, SobreMi
-    └── ui/                # Logo, SocialLinks, Reveal, EtiquetaSeccion, Cursor
+    ├── sections/          # Hero, SobreMi, Experiencia
+    └── ui/                # Logo, SocialLinks, Reveal, EtiquetaSeccion, Cursor,
+                           # Modal, Galeria, ImagenConFallback
 ```
 
 ## Escala tipográfica de referencia
@@ -39,5 +43,5 @@ src/
 
 ## Estado actual
 
-- Implementados: `Header`, `Hero`, `SobreMi` y `Footer`.
-- Pendientes (marcadores): `Experiencia`, `Proyectos`, `Tecnologías`, `Formación` y `Contacto`.
+- Implementados: `Header`, `Hero`, `SobreMi`, `Experiencia` y `Footer`.
+- Pendientes (marcadores): `Proyectos`, `Tecnologías`, `Formación` y `Contacto`.
