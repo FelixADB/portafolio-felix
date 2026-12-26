@@ -21,7 +21,7 @@ export default function Galeria({ imagenes }) {
         if (e.key === "ArrowRight") ir(i + 1);
       }}
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-borde bg-azul/10">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-borde bg-fondo/60">
         <AnimatePresence mode="wait">
           <motion.div
             key={actual.src}
@@ -35,10 +35,10 @@ export default function Galeria({ imagenes }) {
               src={actual.src}
               alt={actual.alt}
               width="1600"
-              height="1000"
+              height="900"
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-contain"
             />
           </motion.div>
         </AnimatePresence>

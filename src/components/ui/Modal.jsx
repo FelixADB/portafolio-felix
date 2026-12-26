@@ -18,8 +18,9 @@ export default function Modal({ abierto, onCerrar, etiqueta, pie, children }) {
     panel.current?.querySelector("button")?.focus();
     const onKey = (e) => {
       if (e.key === "Escape") return cerrar.current();
-      if (e.key !== "Tab") return;
+      if (e.key !== "Tab" || !panel.current) return;
       const f = panel.current.querySelectorAll(FOCO);
+      if (!f.length) return;
       const primero = f[0];
       const ultimo = f[f.length - 1];
       if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }

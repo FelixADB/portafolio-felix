@@ -1,4 +1,3 @@
-// Datos de ESIN GROUP (fuente: Documento Maestro actualizado). Se reutiliza en Experiencia y en Proyectos.
 const base = "/img/esin";
 
 export const esin = {
@@ -6,7 +5,8 @@ export const esin = {
   rol: "Desarrollador / Analista Web",
   periodo: "Enero – Marzo 2026",
   url: "https://esin.com.pe/",
-  logo: null, // opcional: "/img/esin/logo.webp"
+  repo: false, // "https://..." = activo | null = desactivado | false = oculto
+  logo: "/img/esin/logo.webp",
   resumen:
     "Participé en la actualización y mejora de su plataforma web y panel administrativo, implementando funcionalidades y optimizando módulos existentes.",
   sobre:
@@ -21,10 +21,9 @@ export const esin = {
   metricas: [
     { icono: "gauge", valor: "5.0 → 2.4 s", etiqueta: "Reducción del tiempo de carga web" },
     { icono: "shield", valor: "15 → 2 s", etiqueta: "Gestión de certificados" },
-    { icono: "clock", valor: "12 h", etiqueta: "Horas administrativas recuperadas al mes" },
+    { icono: "clock", valor: "12 h admin.", etiqueta: "Recuperadas al mes" },
     { icono: "chart", valor: "35 %", etiqueta: "Tasa de rebote alcanzada" },
   ],
-  nota: "Valores aproximados observados durante la intervención; no existe un registro formal de mediciones.",
   imagenes: [
     {
       src: `${base}/inicio.webp`,

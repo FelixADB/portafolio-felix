@@ -20,9 +20,8 @@ export const proyectos = [
     participacion: esin.participacion,
     imagenes: esin.imagenes, // ya usan /img/esin/
     metricas: esin.metricas,
-    nota: esin.nota,
     url: esin.url,
-    repo: null,
+    repo: esin.repo,
   },
   {
     id: "yuyu",

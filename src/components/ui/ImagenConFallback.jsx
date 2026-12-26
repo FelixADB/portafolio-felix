@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ImageOff } from "lucide-react";
 
 // Muestra la captura; si el archivo aun no existe, muestra un marcador en vez de una imagen rota.
 export default function ImagenConFallback({ src, alt, className = "", ...resto }) {
   const [error, setError] = useState(false);
 
-  if (error) {
+  useEffect(() => {
+    setError(false);
+  }, [src]);
+
+  if (error || !src) {
     return (
       <div
         role="img"

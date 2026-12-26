@@ -33,3 +33,16 @@ export function Cursor() {
     />
   );
 }
+
+// Lista de tecnologías / etiquetas reutilizable
+export function Chips({ items, className = "" }) {
+  return (
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
+      {items.map((t) => (
+        <li key={t} className="rounded-full border border-borde bg-azul/10 px-3 py-1 text-xs sm:text-sm">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}

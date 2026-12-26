@@ -4,6 +4,7 @@ import { proyectos } from "../../data/proyectos";
 import { Reveal, EtiquetaSeccion } from "../ui/ui";
 import ImagenConFallback from "../ui/ImagenConFallback";
 import ProyectoModal from "../ui/ProyectoModal";
+import ProyectoEnlaces from "../ui/ProyectoEnlaces";
 
 const iconosCompacto = { library: Library, sheet: FileSpreadsheet };
 const principales = proyectos.filter((p) => p.nivel === "principal");
@@ -27,10 +28,10 @@ function FilaProyecto({ proyecto: p, indice, onAbrir }) {
         src={portada.src}
         alt={portada.alt}
         width="1600"
-        height="1000"
+        height="900"
         loading="lazy"
         decoding="async"
-        className={`aspect-[16/10] w-full rounded-xl border border-borde object-cover object-top ${indice % 2 ? "md:order-2" : ""}`}
+        className={`aspect-[16/9] w-full rounded-xl border border-borde bg-fondo/60 object-contain ${indice % 2 ? "md:order-2" : ""}`}
       />
       <div>
         <div className="flex items-center gap-3">
@@ -42,15 +43,18 @@ function FilaProyecto({ proyecto: p, indice, onAbrir }) {
         <p className="mt-3 font-medium">{p.resumen}</p>
         <p className="mt-1 text-sm text-suave sm:text-base">{p.detalle}</p>
         <Chips items={p.stackCorto} />
-        <button
-          type="button"
-          onClick={() => onAbrir(p)}
-          aria-haspopup="dialog"
-          aria-label={`Ver más detalles de ${p.nombre}`}
-          className="btn btn-sec mt-5"
-        >
-          Ver más detalles <ArrowRight size={16} aria-hidden="true" />
-        </button>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => onAbrir(p)}
+            aria-haspopup="dialog"
+            aria-label={`Ver más detalles de ${p.nombre}`}
+            className="btn btn-sec"
+          >
+            Ver más detalles <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          <ProyectoEnlaces url={p.url} repo={p.repo} nombre={p.nombre} compacto />
+        </div>
       </div>
     </article>
   );
@@ -96,21 +100,24 @@ export default function Proyectos() {
           return (
             <li key={p.id}>
               <Reveal className="h-full">
-                <article className="vidrio flex h-full items-center gap-4 p-4 transition duration-300 hover:border-azul hover:shadow-glow-md motion-reduce:transition-none sm:p-5">
+                <article className="vidrio flex h-full flex-wrap items-center gap-4 p-4 transition duration-300 hover:border-azul hover:shadow-glow-md motion-reduce:transition-none sm:flex-nowrap sm:p-5">
                   <Icono size={36} className="shrink-0 text-azul" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <h4 className="font-bold">{p.nombre}</h4>
                     <p className="text-sm text-suave">{p.resumen}</p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => abrir(p)}
-                    aria-haspopup="dialog"
-                    aria-label={`Ver más sobre ${p.nombre}`}
-                    className="flex min-h-11 shrink-0 items-center gap-1 px-2 text-sm text-azul"
-                  >
-                    Ver más <ArrowRight size={16} aria-hidden="true" />
-                  </button>
+                  <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:shrink-0">
+                    <ProyectoEnlaces url={p.url} repo={p.repo} nombre={p.nombre} compacto tamano="sm" />
+                    <button
+                      type="button"
+                      onClick={() => abrir(p)}
+                      aria-haspopup="dialog"
+                      aria-label={`Ver más sobre ${p.nombre}`}
+                      className="flex min-h-11 shrink-0 items-center gap-1 px-2 text-sm text-azul"
+                    >
+                      Ver más <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                  </div>
                 </article>
               </Reveal>
             </li>
