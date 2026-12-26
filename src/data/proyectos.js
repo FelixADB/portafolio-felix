@@ -1,28 +1,4 @@
-import { esin } from "./esin";
-
-// Capturas: public/img/proyectos/<id>/1.webp, 2.webp, 3.webp ...
-// La primera es la portada de la tarjeta. Agrega o quita filas segun cuantas tengas.
-const capturas = (id, lista) =>
-  lista.map(([alt, pie], i) => ({ src: `/img/proyectos/${id}/${i + 1}.webp`, alt, pie }));
-
 export const proyectos = [
-  {
-    id: "esin",
-    nivel: "principal",
-    categoria: "Experiencia Profesional",
-    nombre: "ESIN GROUP",
-    subtitulo: "Desarrollo y optimización web",
-    resumen: "Plataforma web y panel administrativo.",
-    detalle: esin.resumen,
-    stackCorto: ["PHP", "JavaScript", "MySQL", "Bootstrap"],
-    stack: esin.stack,
-    sobre: esin.sobre,
-    participacion: esin.participacion,
-    imagenes: esin.imagenes, // ya usan /img/esin/
-    metricas: esin.metricas,
-    url: esin.url,
-    repo: esin.repo,
-  },
   {
     id: "yuyu",
     nivel: "principal",
@@ -30,7 +6,8 @@ export const proyectos = [
     nombre: "Novedades Yuyu",
     subtitulo: "Sistema de gestión comercial de escritorio",
     resumen: "Sistema de gestión comercial de escritorio.",
-    detalle: "Desarrollé de forma individual un sistema para administrar productos, ventas, clientes y proveedores, con reportes en PDF.",
+    detalle:
+      "Desarrollé de forma individual un sistema para administrar productos, ventas, clientes y proveedores, con reportes en PDF.",
     stackCorto: ["Java", "Swing", "MySQL", "iText"],
     stack: ["Java", "Java Swing", "NetBeans", "MySQL", "MySQL Connector", "iText"],
     sobre:
@@ -40,13 +17,35 @@ export const proyectos = [
       "Módulos de inicio de sesión, usuarios, clientes, proveedores, categorías, productos y ventas.",
       "Reportes y comprobantes en PDF con iText.",
     ],
-    imagenes: capturas("yuyu", [
-      ["Interfaz de ventas de Novedades Yuyu", "Módulo de ventas"],
-      ["Pantalla de Novedades Yuyu", "Captura 2"],
-      ["Pantalla de Novedades Yuyu", "Captura 3"],
-    ]),
-    url: null,
-    repo: null, // [COMPLETAR] enlace del repositorio si lo publicas
+    imagenes: [
+      {
+        src: "/img/yuyu/gestion-ventas.webp",
+        alt: "Módulo de facturación y administración de ventas de Novedades Yuyu",
+        pie: "Facturación y gestión de ventas",
+      },
+      {
+        src: "/img/yuyu/gestion-de-productos.webp",
+        alt: "Ventanas de nuevo producto, administración de productos y actualización de stock en Novedades Yuyu",
+        pie: "Gestión de productos y stock",
+      },
+      {
+        src: "/img/yuyu/gestion-clientes.webp",
+        alt: "Registro y administración de clientes en Novedades Yuyu",
+        pie: "Gestión de clientes",
+      },
+      {
+        src: "/img/yuyu/pdf-reporte.webp",
+        alt: "Reporte de ventas exportado en PDF desde Novedades Yuyu",
+        pie: "Reporte de ventas en PDF",
+      },
+      {
+        src: "/img/yuyu/login-yuyu.webp",
+        alt: "Pantalla de inicio de sesión de Novedades Yuyu",
+        pie: "Inicio de sesión",
+      },
+    ],
+    url: false,
+    repo: "https://github.com/FelixADB/sistema-ventas-java",
   },
   {
     id: "dibas",
@@ -55,7 +54,8 @@ export const proyectos = [
     nombre: "Calzados DIBAS",
     subtitulo: "Sistema de e-commerce y gestión de calzado",
     resumen: "Sistema web de gestión administrativa e inventario.",
-    detalle: "Desarrollé los módulos administrativos de usuarios, inventario y categorías, además de la autenticación.",
+    detalle:
+      "Desarrollé los módulos administrativos de usuarios, inventario y categorías, además de la autenticación.",
     stackCorto: ["React", "Node.js", "MySQL"],
     stack: ["React", "Node.js", "MySQL"],
     sobre:
@@ -64,15 +64,26 @@ export const proyectos = [
       "Módulos administrativos de usuarios, inventario y categorías (React y Node.js).",
       "Autenticación e inicio de sesión.",
       "Control de existencias por sede: la compra descuenta stock y la reposición la actualiza el administrador de forma manual.",
-      "Proyecto grupal: las demás funciones del sistema las desarrollaron otros integrantes.",
     ],
-    imagenes: capturas("dibas", [
-      ["Panel administrativo de Calzados DIBAS", "Panel administrativo"],
-      ["Gestión de productos de Calzados DIBAS", "Gestión de productos"],
-      ["Gestión de inventario y categorías de Calzados DIBAS", "Inventario y categorías"],
-    ]),
-    url: null,
-    repo: null, // [COMPLETAR] "https://github.com/Dev-MonsterSR/CalzadoDibas" si decides hacerlo público
+    imagenes: [
+      {
+        src: "/img/dibas/inicio.webp",
+        alt: "Página de inicio de Calzados DIBAS",
+        pie: "Inicio · Tienda pública",
+      },
+      {
+        src: "/img/dibas/panel-admin.webp",
+        alt: "Panel administrativo de Calzados DIBAS",
+        pie: "Panel administrativo",
+      },
+      {
+        src: "/img/dibas/gestion-productos.webp",
+        alt: "Gestión de productos de Calzados DIBAS",
+        pie: "Gestión de productos",
+      },
+    ],
+    url: "https://calzado.juanangel.me/",
+    repo: "https://github.com/Dev-MonsterSR/CalzadoDibas",
   },
   {
     id: "jhomil",
@@ -81,28 +92,54 @@ export const proyectos = [
     nombre: "Jhomil Motors",
     subtitulo: "E-commerce de repuestos y accesorios para motocicletas",
     resumen: "E-commerce de repuestos y accesorios para motocicletas.",
-    detalle: "Participé principalmente en los módulos administrativos y realicé algunos aportes en la parte pública de la tienda.",
+    detalle:
+      "Participé principalmente en los módulos administrativos y realicé algunos aportes en la parte pública de la tienda.",
     stackCorto: ["React", "Spring Boot", "PostgreSQL", "Tailwind"],
     stack: [
-      "React 18", "Tailwind CSS", "Shadcn UI", "React Query", "Axios",
-      "Java 17", "Spring Boot 3", "Spring Security (JWT + OAuth2 Google)", "JPA / Hibernate",
-      "PostgreSQL", "Cloudinary", "Render",
+      "React 18",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "React Query",
+      "Axios",
+      "Java 17",
+      "Spring Boot 3",
+      "Spring Security (JWT + OAuth2 Google)",
+      "JPA / Hibernate",
+      "PostgreSQL",
+      "Cloudinary",
+      "Render",
     ],
-    sobre: "Tienda en línea de repuestos y accesorios para motocicletas, desarrollada en equipo, con panel administrativo y tienda pública.",
+    sobre:
+      "Tienda en línea de repuestos y accesorios para motocicletas, desarrollada en equipo, con panel administrativo y tienda pública.",
     participacion: [
       "Módulos administrativos, como la gestión de productos y promociones.",
       "Algunos aportes en la parte pública de la tienda.",
-      "Proyecto grupal: el catálogo, la pasarela de pagos y las integraciones con APIs externas e IA las desarrollaron otros integrantes.",
+      "Diseño de la parte de inicio de sesión, registro y más pantallas.",
     ],
-    aviso: "Demo parcial: el frontend funciona, pero el backend está apagado y el sitio no opera por completo. Las capturas muestran el trabajo realizado.",
-    imagenes: capturas("jhomil", [
-      ["Administración de productos de Jhomil Motors", "Administración de productos"],
-      ["Administración de promociones de Jhomil Motors", "Administración de promociones"],
-      ["Tienda pública de Jhomil Motors", "Tienda pública (contexto)"],
-      ["Detalle de producto de Jhomil Motors", "Detalle de producto"],
-    ]),
-    url: null,
-    repo: null, // repositorio privado: no publicar sin permiso
+    imagenes: [
+      {
+        src: "/img/jhomil/inicio-jhomil.webp",
+        alt: "Página de inicio de la tienda pública de Jhomil Motors",
+        pie: "Inicio · Tienda pública",
+      },
+      {
+        src: "/img/jhomil/admin-productos.webp",
+        alt: "Formulario de creación de variantes de producto en el panel administrativo de Jhomil Motors",
+        pie: "Panel administrativo · Variantes de producto",
+      },
+      {
+        src: "/img/jhomil/admin-promociones.webp",
+        alt: "Tabla de gestión de promociones y descuentos en el panel administrativo de Jhomil Motors",
+        pie: "Panel administrativo · Gestión de promociones",
+      },
+      {
+        src: "/img/jhomil/detalle-producto.webp",
+        alt: "Vista de detalle de producto con variantes, precio y carrito en Jhomil Motors",
+        pie: "Detalle de producto",
+      },
+    ],
+    url: "https://jhomilwebfrontend.onrender.com/",
+    repo: false,
   },
   {
     id: "subo",
@@ -111,7 +148,8 @@ export const proyectos = [
     nombre: "SUBO",
     subtitulo: "Aplicación de rutas urbanas de transporte público en Trujillo",
     resumen: "Aplicación de rutas urbanas de transporte público en Trujillo.",
-    detalle: "Participé desde el negocio y el producto: análisis, requerimientos, validaciones, planificación y promoción.",
+    detalle:
+      "Participé desde el negocio y el producto: análisis, requerimientos, validaciones, planificación y promoción.",
     stackEtiqueta: "Stack del equipo",
     stackCorto: ["Kotlin", "Angular", "Supabase", "Gemini"],
     stack: ["Kotlin (Android)", "Angular", "Leaflet", "Supabase", "Gemini"],
@@ -122,15 +160,31 @@ export const proyectos = [
       "Levantamiento de requerimientos y validaciones con usuarios.",
       "Documentación y planificación del proyecto.",
       "Promoción y estrategia de lanzamiento.",
-      "No participé directamente en la programación de la aplicación.",
     ],
-    imagenes: capturas("subo", [
-      ["Pantalla principal de la aplicación SUBO", "Pantalla principal"],
-      ["Pantalla de rutas de la aplicación SUBO", "Rutas"],
-      ["Pantalla de la aplicación SUBO", "Captura 3"],
-    ]),
+    imagenes: [
+      {
+        src: "/img/subo/subo-inicio.webp",
+        alt: "Página de inicio de SUBO con resumen de líneas y puntos de referencia en Trujillo",
+        pie: "Inicio · Plataforma web",
+      },
+      {
+        src: "/img/subo/subo-celular.webp",
+        alt: "Vistas móviles de SUBO con rutas, asistente de IA y alertas en vivo",
+        pie: "App móvil · Rutas, asistente y alertas",
+      },
+      {
+        src: "/img/subo/ruta-subo.webp",
+        alt: "Mapa interactivo de rutas de transporte público en Trujillo dentro de SUBO",
+        pie: "Mapa interactivo de rutas",
+      },
+      {
+        src: "/img/subo/subo-admin.webp",
+        alt: "Panel de control de SUBO con estadísticas de visitantes, cuentas y alertas",
+        pie: "Panel administrativo · Estadísticas",
+      },
+    ],
     url: "https://subo-fvz.onrender.com/",
-    repo: null,
+    repo: "https://github.com/zaxdm/Subo-Angular",
   },
   {
     id: "bit-tek",
@@ -143,19 +197,37 @@ export const proyectos = [
     detalle: "Proyecto web colaborativo con otras dos personas.",
     stackCorto: ["Laravel 12", "PHP", "MySQL", "Blade"],
     stack: ["Laravel 12", "PHP", "MySQL", "Blade"],
-    sobre: "Sistema web para administrar los préstamos de una biblioteca, con vistas diferenciadas por rol (lector, bibliotecario y administrador).",
+    sobre:
+      "Sistema web para administrar los préstamos de una biblioteca, con vistas diferenciadas por rol (lector, bibliotecario y administrador).",
     participacion: [
-      // [VERIFICAR] confirma tu parte exacta antes de publicar
       "Inicio de sesión y páginas informativas de servicios y contacto.",
       "Parte de los paneles administrativo y bibliotecario.",
       "Proyecto grupal con otras dos personas.",
     ],
-    imagenes: capturas("bit-tek", [
-      ["Inicio de sesión de BIT TEK", "Inicio de sesión"],
-      ["Panel de BIT TEK", "Panel"],
-    ]),
-    url: null,
-    repo: null,
+    imagenes: [
+      {
+        src: "/img/bit-tek/inicio-bittek.webp",
+        alt: "Página de inicio del portal del lector con buscador de recursos académicos en BIT TEK",
+        pie: "Inicio · Portal del lector",
+      },
+      {
+        src: "/img/bit-tek/login-bittek.webp",
+        alt: "Pantalla de inicio de sesión del sistema bibliotecario BIT TEK",
+        pie: "Inicio de sesión",
+      },
+      {
+        src: "/img/bit-tek/panel-adm.webp",
+        alt: "Dashboard ejecutivo del administrador con métricas, gráficos y alertas en BIT TEK",
+        pie: "Panel administrador · Dashboard",
+      },
+      {
+        src: "/img/bit-tek/panel-biblio.webp",
+        alt: "Panel del bibliotecario para gestionar préstamos, devoluciones y sanciones en BIT TEK",
+        pie: "Panel bibliotecario · Gestión de préstamos",
+      },
+    ],
+    url: false,
+    repo: "https://github.com/FelixADB/sistema-biblioteca-laravel",
   },
   {
     id: "facturacion-excel",
@@ -171,17 +243,29 @@ export const proyectos = [
     sobre:
       "Herramienta de facturación desarrollada en un equipo de cuatro personas. Un formulario en VBA permite elegir cliente y productos, y una macro exporta la factura a PDF.",
     participacion: [
-      // [COMPLETAR] describe tu parte exacta
       "Formulario en VBA con autocompletado de clientes y productos.",
       "Cálculo de subtotal, IGV (18 %) y total en la hoja de factura.",
       "Macro de exportación a PDF.",
     ],
     aviso: "Herramienta educativa: no emite comprobantes electrónicos válidos ante SUNAT.",
-    imagenes: capturas("facturacion-excel", [
-      ["Formulario de facturación en Excel", "Formulario VBA"],
-      ["Hoja de factura generada en Excel", "Factura generada"],
-    ]),
-    url: null,
-    repo: null, // [COMPLETAR] repositorio cuando lo subas
+    imagenes: [
+      {
+        src: "/img/facturacion-excel/form-factura.webp",
+        alt: "Formulario VBA para seleccionar cliente, agregar productos y generar la factura",
+        pie: "Formulario VBA de facturación",
+      },
+      {
+        src: "/img/facturacion-excel/Excel-factura.webp",
+        alt: "Hoja de factura en Excel con cálculo de subtotal, IGV y botones de macro",
+        pie: "Hoja de factura en Excel",
+      },
+      {
+        src: "/img/facturacion-excel/pdf-factura.webp",
+        alt: "Factura de venta exportada a PDF desde la macro de Excel",
+        pie: "Factura exportada a PDF",
+      },
+    ],
+    url: false,
+    repo: "https://github.com/FelixADB/Sistema-facturacion-excel-vba",
   },
 ];

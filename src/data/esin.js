@@ -5,7 +5,7 @@ export const esin = {
   rol: "Desarrollador / Analista Web",
   periodo: "Enero – Marzo 2026",
   url: "https://esin.com.pe/",
-  repo: false, // "https://..." = activo | null = desactivado | false = oculto
+  repo: false,
   logo: "/img/esin/logo.webp",
   resumen:
     "Participé en la actualización y mejora de su plataforma web y panel administrativo, implementando funcionalidades y optimizando módulos existentes.",

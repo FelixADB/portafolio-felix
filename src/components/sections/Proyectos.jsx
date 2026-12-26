@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Library, FileSpreadsheet } from "lucide-react";
 import { proyectos } from "../../data/proyectos";
-import { Reveal, EtiquetaSeccion } from "../ui/ui";
+import { Reveal, EtiquetaSeccion, Chips } from "../ui/ui";
 import ImagenConFallback from "../ui/ImagenConFallback";
 import ProyectoModal from "../ui/ProyectoModal";
 import ProyectoEnlaces from "../ui/ProyectoEnlaces";
@@ -9,16 +9,6 @@ import ProyectoEnlaces from "../ui/ProyectoEnlaces";
 const iconosCompacto = { library: Library, sheet: FileSpreadsheet };
 const principales = proyectos.filter((p) => p.nivel === "principal");
 const complementarios = proyectos.filter((p) => p.nivel === "complementario");
-
-function Chips({ items }) {
-  return (
-    <ul className="mt-4 flex flex-wrap gap-2">
-      {items.map((t) => (
-        <li key={t} className="rounded-full border border-borde bg-azul/10 px-3 py-1 text-xs sm:text-sm">{t}</li>
-      ))}
-    </ul>
-  );
-}
 
 function FilaProyecto({ proyecto: p, indice, onAbrir }) {
   const portada = p.imagenes[0];
@@ -42,7 +32,7 @@ function FilaProyecto({ proyecto: p, indice, onAbrir }) {
         </div>
         <p className="mt-3 font-medium">{p.resumen}</p>
         <p className="mt-1 text-sm text-suave sm:text-base">{p.detalle}</p>
-        <Chips items={p.stackCorto} />
+        <Chips items={p.stackCorto} className="mt-4" />
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -69,7 +59,7 @@ export default function Proyectos() {
   };
 
   return (
-    <section id="proyectos" className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
+    <section id="proyectos" className="mx-auto max-w-7xl px-6 py-6 sm:py-8">
       <Reveal className="text-center">
         <EtiquetaSeccion nombre="Proyectos" />
         <h2 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -80,7 +70,7 @@ export default function Proyectos() {
         </p>
       </Reveal>
 
-      <div className="mt-10 grid gap-6">
+      <div className="mt-8 grid gap-5">
         {principales.map((p, i) => (
           <Reveal key={p.id}>
             <FilaProyecto proyecto={p} indice={i} onAbrir={abrir} />
@@ -88,7 +78,7 @@ export default function Proyectos() {
         ))}
       </div>
 
-      <Reveal className="mt-14">
+      <Reveal className="mt-10 sm:mt-12">
         <h3 className="flex items-center gap-3 text-xl font-bold sm:text-2xl">
           <span className="size-3 rounded-sm bg-azul" aria-hidden="true" />
           Otros <span className="text-azul">Proyectos</span>
@@ -100,20 +90,20 @@ export default function Proyectos() {
           return (
             <li key={p.id}>
               <Reveal className="h-full">
-                <article className="vidrio flex h-full flex-wrap items-center gap-4 p-4 transition duration-300 hover:border-azul hover:shadow-glow-md motion-reduce:transition-none sm:flex-nowrap sm:p-5">
+                <article className="vidrio flex h-full flex-wrap items-center gap-4 p-4 transition duration-300 hover:border-azul hover:shadow-glow-md motion-reduce:transition-none sm:p-5 lg:flex-nowrap">
                   <Icono size={36} className="shrink-0 text-azul" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <h4 className="font-bold">{p.nombre}</h4>
                     <p className="text-sm text-suave">{p.resumen}</p>
                   </div>
-                  <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:shrink-0">
+                  <div className="flex w-full items-center justify-end gap-2 lg:w-auto lg:shrink-0">
                     <ProyectoEnlaces url={p.url} repo={p.repo} nombre={p.nombre} compacto tamano="sm" />
                     <button
                       type="button"
                       onClick={() => abrir(p)}
                       aria-haspopup="dialog"
                       aria-label={`Ver más sobre ${p.nombre}`}
-                      className="flex min-h-11 shrink-0 items-center gap-1 px-2 text-sm text-azul"
+                      className="flex min-h-11 shrink-0 items-center gap-1 px-2 text-sm text-azul transition-colors hover:text-texto motion-reduce:transition-none"
                     >
                       Ver más <ArrowRight size={16} aria-hidden="true" />
                     </button>

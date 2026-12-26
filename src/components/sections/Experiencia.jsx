@@ -5,10 +5,20 @@ import ImagenConFallback from "../ui/ImagenConFallback";
 import ProyectoModal from "../ui/ProyectoModal";
 import ProyectoEnlaces from "../ui/ProyectoEnlaces";
 import { esin } from "../../data/esin";
-import { proyectos } from "../../data/proyectos";
 
 const iconosMetrica = { gauge: Gauge, shield: ShieldCheck, clock: Clock, chart: TrendingUp };
-const esinProyecto = proyectos.find((p) => p.id === "esin");
+const esinProyecto = {
+  id: "esin",
+  categoria: "Experiencia Profesional",
+  nombre: "ESIN GROUP",
+  subtitulo: "Desarrollo y optimización web",
+  sobre: esin.sobre,
+  participacion: esin.participacion,
+  imagenes: esin.imagenes,
+  stack: esin.stack,
+  url: esin.url,
+  repo: esin.repo,
+};
 
 function LogoEsin() {
   return esin.logo ? (
