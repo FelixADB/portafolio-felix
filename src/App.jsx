@@ -6,6 +6,7 @@ import SobreMi from "./components/sections/SobreMi";
 import Experiencia from "./components/sections/Experiencia";
 import Proyectos from "./components/sections/Proyectos";
 import Tecnologias from "./components/sections/Tecnologias";
+import Formacion from "./components/sections/Formacion";
 
 import { secciones } from "./data";
 
@@ -26,8 +27,9 @@ export default function App() {
         <Experiencia />
         <Proyectos />
         <Tecnologias />
+        {/* <Formacion /> */}
         {/* Marcadores: se reemplazan sección por sección */}
-        {secciones.slice(5).map((s) => (
+        {secciones.slice(6).map((s) => (
           <section
             key={s.id}
             id={s.id}
