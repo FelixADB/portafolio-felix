@@ -283,7 +283,7 @@ export default function Tecnologias() {
   const detenerGesto = (e) => e.stopPropagation();
 
   return (
-    <section id="tecnologias" className="mx-auto max-w-7xl px-6 py-6 sm:py-8">
+    <section id="tecnologias" className="mx-auto max-w-7xl px-6 py-3 sm:py-4">
       <div className="grid items-center gap-1 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
         <Reveal>
           <EtiquetaSeccion nombre="Tecnologías" />

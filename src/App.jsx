@@ -27,7 +27,7 @@ export default function App() {
         <Experiencia />
         <Proyectos />
         <Tecnologias />
-        {/* <Formacion /> */}
+        <Formacion />
         {/* Marcadores: se reemplazan sección por sección */}
         {secciones.slice(6).map((s) => (
           <section

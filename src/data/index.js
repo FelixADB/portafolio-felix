@@ -25,7 +25,7 @@ export const perfil = {
     { icono: "chart", titulo: "Soluciones", detalle: "innovadoras" },
   ],
 
-  cv: "/CV_Felix_Diaz.pdf",
+  cv: "/docs/CV_Felix_Diaz.pdf",
   email: "felixdiazbernabe@gmail.com",
   linkedin: "https://www.linkedin.com/in/felix-diaz-bernabe",
   github: "https://github.com/FelixADB",
