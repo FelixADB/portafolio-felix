@@ -1,20 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  Box,
+  ArrowRight,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  CodeXml,
-  Rocket,
+  Move,
 } from "lucide-react";
 import { grupos } from "../../data/tecnologias";
 import { Reveal, EtiquetaSeccion } from "../ui/ui";
 
 const N = grupos.length;
-const TOTAL = grupos.reduce((n, g) => n + g.items.length, 0);
-const dos = (n) => String(n).padStart(2, "0");
+
 
 // --- Matemática 3D con cuaterniones (giros libres en espacio de pantalla, sin bloqueo de cardán) ---
 const qMul = (a, b) => ({
@@ -286,7 +284,7 @@ export default function Tecnologias() {
 
   return (
     <section id="tecnologias" className="mx-auto max-w-7xl px-6 py-6 sm:py-8">
-      <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+      <div className="grid items-center gap-1 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
         <Reveal>
           <EtiquetaSeccion nombre="Tecnologías" />
           <h2 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -297,46 +295,44 @@ export default function Tecnologias() {
             Herramientas que utilizo para construir soluciones digitales.
           </p>
 
-          <ul className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <li className="flex items-center gap-3">
-              <CodeXml size={34} className="text-azul" aria-hidden="true" />
-              <span>
-                <b className="block">01 – {dos(N)}</b>
-                <span className="text-sm text-suave">categorías</span>
-              </span>
-            </li>
-            <li className="flex items-center gap-3 border-borde sm:border-l sm:pl-8">
-              <Box size={34} className="text-azul" aria-hidden="true" />
-              <span>
-                <b className="block">{TOTAL} tecnologías</b>
-                <span className="text-sm text-suave">en total</span>
-              </span>
-            </li>
-          </ul>
+          <div className="mt-8 flex items-center gap-3 text-sm text-suave">
+            <Move size={19} className="shrink-0 text-azul" aria-hidden="true" />
+            <p>
+              Explora el cubo para descubrir las tecnologías que utilizo.
+            </p>
+          </div>
 
-          <div className="vidrio mt-8 flex items-center gap-4 p-4">
-            <b>
-              Desliza hacia cualquier dirección <span className="text-azul">para conocer mis tecnologías.</span>
-            </b>
+          <div className="mt-7 min-h-16 sm:mt-8 lg:mt-15 lg:ml-auto lg:max-w-sm">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={indice}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+                className="flex items-center gap-3 lg:justify-end lg:text-right"
+              >
+                <div>
+                  <h3 className="text-2xl font-extrabold sm:text-3xl">
+                    {g.titulo}
+                  </h3>
+                  <p className="mt-1 text-sm text-suave sm:text-base">
+                    {g.subtitulo}
+                  </p>
+                </div>
+
+                <ArrowRight
+                  size={25}
+                  className="hidden shrink-0 text-azul lg:block"
+                  aria-hidden="true"
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
         </Reveal>
 
         <Reveal retraso={0.1}>
           <div className="flex flex-col items-center">
-            <div className="min-h-16 text-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={indice}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <h3 className="text-2xl font-extrabold sm:text-3xl">{g.titulo}</h3>
-                  <p className="mt-1 text-sm text-suave sm:text-base">{g.subtitulo}</p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
             <p className="sr-only" aria-live="polite">
               {`${g.titulo}. ${g.subtitulo}. Categoría ${indice + 1} de ${N}.`}
             </p>
@@ -351,7 +347,7 @@ export default function Tecnologias() {
               onPointerUp={alPointerUp}
               onPointerCancel={() => (toqueRef.current = null)}
               onPointerLeave={() => (toqueRef.current = null)}
-              className="relative mt-4 w-full max-w-[32rem] touch-none select-none [--lado:clamp(13rem,54vw,20rem)] focus-visible:rounded-3xl md:translate-x-8 translate-x-3"
+              className="relative mt-0 lg:mt-4 w-full max-w-[32rem] touch-none select-none [--lado:clamp(13rem,54vw,20rem)] focus-visible:rounded-3xl md:translate-x-8 translate-x-3"
             >
               {/* Controles direccionales en las 4 direcciones */}
               <button
@@ -392,7 +388,7 @@ export default function Tecnologias() {
               </button>
 
               {/* Escena 3D */}
-              <div className="relative grid cursor-grab place-items-center py-16 active:cursor-grabbing [perspective:920px] sm:py-20">
+              <div className="relative grid cursor-grab place-items-center pt-10 pb-16 active:cursor-grabbing [perspective:920px] sm:py-20">
                 {/* Halo y sombra en perspectiva 3D debajo del cubo */}
                 <div
                   aria-hidden="true"
