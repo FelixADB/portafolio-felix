@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ImagenConFallback from "./ImagenConFallback";
 
-// Carrusel con fundido, flechas, puntos y teclado. El marco reserva su tamaño (sin saltos de layout).
+// Carrusel con fundido, flechas, puntos y teclado.
 export default function Galeria({ imagenes }) {
   const [i, setI] = useState(0);
   const ir = (n) => setI((n + imagenes.length) % imagenes.length);

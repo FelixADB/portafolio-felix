@@ -3,29 +3,24 @@ import { useState } from "react";
 import { FaPython } from "react-icons/fa6";
 import { ExternalLink } from "lucide-react";
 import { formacion } from "../../data/formacion";
-import { Reveal, EtiquetaSeccion } from "../ui/ui";
+import { Reveal } from "../ui/ui";
 import { US } from "country-flag-icons/react/3x2";
 import { RiFileExcel2Fill } from "react-icons/ri";
 
-// Iconos de las certificaciones
 const medallas = {
-  idioma: <US className="size-12 object-cover" title="Estados Unidos" />,
+  idioma: <US className="aspect-[3/2] w-12 shrink-0 rounded-sm object-cover" title="Estados Unidos" />,
   python: (
     <span className="grid size-12 shrink-0 place-items-center" aria-hidden="true">
       <FaPython size={44} style={{ color: "#FFD43B" }} />
     </span>
   ),
   excel: (
-
-      <RiFileExcel2Fill
-        size={44}
-        color="#217346"
-        aria-label="Microsoft Excel"
-      />
+    <span className="grid size-12 shrink-0 place-items-center" aria-hidden="true">
+      <RiFileExcel2Fill size={44} color="#217346" />
+    </span>
   ),
 };
 
-// Logo de TECSUP con alternativa si no carga la imagen
 function LogoInstitucion() {
   const [error, setError] = useState(false);
 
@@ -52,16 +47,11 @@ function LogoInstitucion() {
 
 export default function Formacion() {
   return (
-    <section
-      id="formacion"
-      className="mx-auto max-w-7xl px-6 py-16 sm:py-30"
-    >
-      {/* Formación académica y presentación */}
+    <section id="formacion" className="mx-auto max-w-7xl px-6 pb-8 pt-6 sm:pb-14 sm:pt-8">
       <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_.8fr] lg:gap-12">
 
-        {/* Formación académica - izquierda */}
-        <Reveal className="h-full order-2 lg:order-1">
-          <article className="vidrio h-full p-6 shadow-glow-md sm:p-8">
+        <Reveal className="order-2 h-full lg:order-1">
+          <article className="vidrio h-full p-5 shadow-glow-md sm:p-6">
             <h3 className="text-lg font-bold sm:text-xl">
               Formación Académica
             </h3>
@@ -74,7 +64,6 @@ export default function Formacion() {
                   {formacion.carrera}
                 </p>
 
-                {/* Estado y periodo académico */}
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm font-semibold text-azul">
                     {formacion.estado}
@@ -89,11 +78,8 @@ export default function Formacion() {
           </article>
         </Reveal>
 
-        {/* Título y descripción - derecha */}
         <Reveal retraso={0.1} className="order-1 lg:order-2">
-          <EtiquetaSeccion nombre="Formación" />
-
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
             Formación y
             <span className="block text-azul">
               Certificaciones.
@@ -108,8 +94,7 @@ export default function Formacion() {
         </Reveal>
       </div>
 
-      {/* Cursos y certificaciones */}
-      <Reveal className="mt-12">
+      <Reveal className="mt-10">
         <h3 className="text-xl font-bold sm:text-2xl">
           Cursos y Certificaciones
         </h3>
@@ -134,34 +119,24 @@ export default function Formacion() {
                     <span className="block text-sm text-suave">
                       {texto}
                     </span>
-                    <span className="sr-only">{detalle}</span>
+                    {detalle && detalle !== texto && (
+                      <span className="sr-only">{detalle}</span>
+                    )}
                   </div>
 
                   {certificado && (
-                    <>
-                      {/* Enlace visible solamente en escritorio */}
-                      <a
-                        href={certificado}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Ver documento: ${titulo}`}
-                        className="hidden shrink-0 flex-col items-end gap-1 text-sm text-azul sm:flex"
-                      >
-                        <ExternalLink size={18} aria-hidden="true" />
-                        <span className="underline underline-offset-4">
-                          Ver documento
-                        </span>
-                      </a>
-
-                      {/* Enlace que cubre toda la tarjeta en móvil */}
-                      <a
-                        href={certificado}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Abrir documento: ${titulo}`}
-                        className="absolute inset-0 rounded-[inherit] sm:hidden"
-                      />
-                    </>
+                    <a
+                      href={certificado}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ver documento: ${titulo}`}
+                      className="flex shrink-0 flex-col items-end gap-1 text-sm text-azul after:absolute after:inset-0 after:rounded-[inherit]"
+                    >
+                      <ExternalLink size={18} aria-hidden="true" />
+                      <span className="hidden underline underline-offset-4 sm:inline">
+                        Ver documento
+                      </span>
+                    </a>
                   )}
                 </article>
               </Reveal>

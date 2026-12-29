@@ -32,8 +32,9 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 4rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

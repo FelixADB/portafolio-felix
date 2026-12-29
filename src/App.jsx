@@ -7,8 +7,7 @@ import Experiencia from "./components/sections/Experiencia";
 import Proyectos from "./components/sections/Proyectos";
 import Tecnologias from "./components/sections/Tecnologias";
 import Formacion from "./components/sections/Formacion";
-
-import { secciones } from "./data";
+import Contacto from "./components/sections/Contacto";
 
 export default function App() {
   return (
@@ -28,16 +27,7 @@ export default function App() {
         <Proyectos />
         <Tecnologias />
         <Formacion />
-        {/* Marcadores: se reemplazan sección por sección */}
-        {secciones.slice(6).map((s) => (
-          <section
-            key={s.id}
-            id={s.id}
-            className="grid min-h-[50vh] place-items-center font-mono text-sm text-suave"
-          >
-            [ {s.label}: en construcción ]
-          </section>
-        ))}
+        <Contacto />
       </main>
       <Footer />
     </MotionConfig>

@@ -7,13 +7,11 @@ export const formacion = {
   logo: "/img/formacion/tecsup.png",
     
   // certificado: "/docs/ingles-b1.pdf" activa el enlace "Ver documento" (pon el PDF en public/docs/).
-  // Sin certificado, la tarjeta se muestra sin enlace. "detalle" lo leen los lectores de pantalla.
   certificaciones: [
     {
       icono: "idioma",
       titulo: "Inglés Nivel B1",
       texto: "Conversa · 2026",
-      detalle: "Conversa · 2026",
       certificado: "/docs/ingles-b1.pdf",
     },
     {

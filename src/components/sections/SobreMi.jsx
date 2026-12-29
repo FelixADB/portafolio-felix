@@ -10,7 +10,7 @@ import {
   Languages,
 } from "lucide-react";
 import { sobreMi } from "../../data";
-import { Reveal, EtiquetaSeccion, Cursor } from "../ui/ui";
+import { Reveal, Cursor } from "../ui/ui";
 
 const iconosTarjeta = {
   code: CodeXml,
@@ -32,8 +32,7 @@ export default function SobreMi() {
     <section id="sobre-mi" className="mx-auto max-w-7xl px-6 py-6 sm:py-8">
       <div className="grid items-center gap-8 lg:grid-cols-2">
         <Reveal>
-          <EtiquetaSeccion nombre="Sobre mí" />
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
             Conoce más
             <span className="block text-azul">
               sobre mí.

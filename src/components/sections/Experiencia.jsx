@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Building2, Gauge, ShieldCheck, Clock, TrendingUp, ArrowRight } from "lucide-react";
-import { Reveal, EtiquetaSeccion, Chips } from "../ui/ui";
+import { Reveal, Chips } from "../ui/ui";
 import ImagenConFallback from "../ui/ImagenConFallback";
 import ProyectoModal from "../ui/ProyectoModal";
 import ProyectoEnlaces from "../ui/ProyectoEnlaces";
@@ -65,8 +65,7 @@ export default function Experiencia() {
     <section id="experiencia" className="mx-auto max-w-7xl px-6 py-6 sm:py-8">
       <div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-10">
         <Reveal>
-          <EtiquetaSeccion nombre="Experiencia" />
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
             Experiencia e <span className="block text-azul">impacto.</span>
           </h2>
           <hr className="my-5 w-24 border-azul" />

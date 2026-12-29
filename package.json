@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "country-flag-icons": "^1.6.20",
-    "lucide-react": "latest",
+    "lucide-react": "^1.95.0",
     "motion": "^12.34.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Library, FileSpreadsheet } from "lucide-react";
 import { proyectos } from "../../data/proyectos";
-import { Reveal, EtiquetaSeccion, Chips } from "../ui/ui";
+import { Reveal, Chips } from "../ui/ui";
 import ImagenConFallback from "../ui/ImagenConFallback";
 import ProyectoModal from "../ui/ProyectoModal";
 import ProyectoEnlaces from "../ui/ProyectoEnlaces";
@@ -61,8 +61,7 @@ export default function Proyectos() {
   return (
     <section id="proyectos" className="mx-auto max-w-7xl px-6 py-6 sm:py-8">
       <Reveal className="text-center">
-        <EtiquetaSeccion nombre="Proyectos" />
-        <h2 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
           Mis <span className="text-azul">Proyectos.</span>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm text-suave sm:text-base">

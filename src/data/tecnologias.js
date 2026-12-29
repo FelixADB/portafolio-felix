@@ -93,8 +93,8 @@ export const grupos = [
     titulo: "Móvil y complementario",
     subtitulo: "Conocimientos que amplían mi perfil",
     items: [
-      t("Kotlin", SiKotlin, "#A97BFF",),
-      t("Flutter", SiFlutter, "#54C5F8",),
+      t("Kotlin", SiKotlin, "#A97BFF"),
+      t("Flutter", SiFlutter, "#54C5F8"),
       t("Excel y VBA", FileSpreadsheet, "#21A366"),
       t("BPMN 2.0", Workflow, "#258BFA"),
     ],

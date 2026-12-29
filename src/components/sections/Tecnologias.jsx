@@ -9,7 +9,7 @@ import {
   Move,
 } from "lucide-react";
 import { grupos } from "../../data/tecnologias";
-import { Reveal, EtiquetaSeccion } from "../ui/ui";
+import { Reveal } from "../ui/ui";
 
 const N = grupos.length;
 
@@ -145,7 +145,7 @@ const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 const DURACION_MS = 550;
 
 const btnFlecha =
-  "absolute z-20 grid size-11 place-items-center rounded-full border border-borde bg-fondo/80 text-texto backdrop-blur-sm transition hover:border-azul hover:text-azul hover:shadow-glow-sm motion-reduce:transition-none sm:size-12 hidden md:grid";
+  "absolute z-20 hidden size-11 place-items-center rounded-full border border-borde bg-fondo/80 text-texto backdrop-blur-sm transition hover:border-azul hover:text-azul hover:shadow-glow-sm motion-reduce:transition-none sm:size-12 md:grid";
 
 export default function Tecnologias() {
   const reducido = useReducedMotion();
@@ -227,22 +227,6 @@ export default function Tecnologias() {
     [animarHacia]
   );
 
-  const irACara = useCallback(
-    (i) => {
-      const destinoQ = CANONICOS[i];
-      qTargetRef.current = destinoQ;
-      setRolls((prev) => {
-        if (prev[i] === 0) return prev;
-        const copia = [...prev];
-        copia[i] = 0;
-        return copia;
-      });
-      setIndice(i);
-      animarHacia(destinoQ);
-    },
-    [animarHacia]
-  );
-
   const alPointerDown = (e) => {
     if (e.target.closest("button")) return;
     toqueRef.current = { x: e.clientX, y: e.clientY };
@@ -283,11 +267,10 @@ export default function Tecnologias() {
   const detenerGesto = (e) => e.stopPropagation();
 
   return (
-    <section id="tecnologias" className="mx-auto max-w-7xl px-6 py-3 sm:py-4">
-      <div className="grid items-center gap-1 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-        <Reveal>
-          <EtiquetaSeccion nombre="Tecnologías" />
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
+    <section id="tecnologias" className="mx-auto max-w-7xl px-6 pb-16 pt-6 sm:pb-24 sm:pt-8">
+      <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+        <Reveal className="lg:pt-4">
+          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
             Mi stack <span className="block text-azul">tecnológico.</span>
           </h2>
           <hr className="my-5 w-24 border-azul" />
@@ -297,12 +280,10 @@ export default function Tecnologias() {
 
           <div className="mt-8 flex items-center gap-3 text-sm text-suave">
             <Move size={19} className="shrink-0 text-azul" aria-hidden="true" />
-            <p>
-              Explora el cubo para descubrir las tecnologías que utilizo.
-            </p>
+            <p>Explora el cubo para descubrir las tecnologías que utilizo.</p>
           </div>
 
-          <div className="mt-7 min-h-16 sm:mt-8 lg:mt-15 lg:ml-auto lg:max-w-sm">
+          <div className="mt-7 min-h-16 sm:mt-8 lg:ml-auto lg:mt-12 lg:max-w-sm">
             <AnimatePresence mode="wait">
               <motion.div
                 key={indice}
@@ -347,7 +328,7 @@ export default function Tecnologias() {
               onPointerUp={alPointerUp}
               onPointerCancel={() => (toqueRef.current = null)}
               onPointerLeave={() => (toqueRef.current = null)}
-              className="relative mt-0 lg:mt-4 w-full max-w-[32rem] touch-none select-none [--lado:clamp(13rem,54vw,20rem)] focus-visible:rounded-3xl md:translate-x-8 translate-x-3"
+              className="relative w-full max-w-[32rem] touch-none select-none [--lado:clamp(13rem,54vw,20rem)] focus-visible:rounded-3xl"
             >
               {/* Controles direccionales en las 4 direcciones */}
               <button
@@ -364,7 +345,7 @@ export default function Tecnologias() {
                 onClick={() => girar("abajo")}
                 onPointerDown={detenerGesto}
                 aria-label="Mostrar cara inferior"
-                className={`${btnFlecha} -bottom-10 left-1/2 -translate-x-1/2`}
+                className={`${btnFlecha} bottom-0 left-1/2 -translate-x-1/2`}
               >
                 <ChevronDown size={22} aria-hidden="true" />
               </button>
@@ -373,7 +354,7 @@ export default function Tecnologias() {
                 onClick={() => girar("izquierda")}
                 onPointerDown={detenerGesto}
                 aria-label="Mostrar cara izquierda"
-                className={`${btnFlecha} -left-10 top-1/2 -translate-y-1/2`}
+                className={`${btnFlecha} left-0 top-1/2 -translate-y-1/2`}
               >
                 <ChevronLeft size={22} aria-hidden="true" />
               </button>
@@ -388,7 +369,7 @@ export default function Tecnologias() {
               </button>
 
               {/* Escena 3D */}
-              <div className="relative grid cursor-grab place-items-center pt-10 pb-16 active:cursor-grabbing [perspective:920px] sm:py-20">
+              <div className="relative grid cursor-grab place-items-center pb-14 pt-12 active:cursor-grabbing [perspective:920px] sm:py-16">
                 {/* Halo y sombra en perspectiva 3D debajo del cubo */}
                 <div
                   aria-hidden="true"
@@ -410,12 +391,6 @@ export default function Tecnologias() {
                     className="absolute inset-0 will-change-transform [transform-style:preserve-3d]"
                     style={{ transform: qToCss(CANONICOS[0]) }}
                   >
-                    {/* Núcleo interno oscuro para darle sensación de bloque sólido en los bordes */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-[2%] rounded-xl border border-azul/20 bg-fondo/90"
-                    />
-
                     {grupos.map((cat, i) => {
                       const activa = i === indice;
                       return (

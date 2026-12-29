@@ -15,15 +15,6 @@ export function Reveal({ children, className = "", retraso = 0 }) {
   );
 }
 
-// Etiqueta de cada sección
-export function EtiquetaSeccion({ nombre }) {
-  return (
-    <span className="etiqueta font-mono uppercase tracking-widest">
-      <b className="font-medium text-texto">{nombre}</b>
-    </span>
-  );
-}
-
 // Cursor parpadeante de los títulos (se detiene con prefers-reduced-motion)
 export function Cursor() {
   return (
